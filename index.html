@@ -1,92 +1,57 @@
-
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="pt-br">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Minhas Tarefas</title>
-
 <link rel="stylesheet" href="style.css">
 
- </head>
-<body>
- <header class="header">
+</head> 
+ 
+  <body>
 
- <div class="container header-content">
+<header> 
 
-<div class="logo">
+   <h1>Organize seu dia, alcance seus objetivos.</h1>
 
-</div>
-
-  <h1>Organize seu dia, alcance seus objetivos.</h1>
-
-
-  </div>
-
-</div>
 </header>
 
-<main class="container">
-<section class="welcome">
+<main>
 
 <p>Adicione suas tarefas e acompanhe seu progresso.</p>
 
-</section>
-<section class="stats">
+<section class="numeros">
+<div>
 
-<div class="stat-card">
-<div class="stat-icon blue"></div>
+<p>Total de tarefas</p>
+
+  <h3 id="total">0</h3>
+</div>
+
 
 <div>
-<span>Total de tarefas</span>
+   <p>Concluídas</p>
 
-<h3 id="totalTasks">0</h3>
-</div>
-</div>
-<div class="stat-card">
-<div class="stat-icon orange"></div>
-
-<div>
-<span>Concluídas</span>
-<h3 id="completedTasks">0</h3>
-</div>
+<h3 id="concluidas">0</h3>
 </div>
 </section>
-<section class="task-section">
 
+<section class="tarefas">
 <h2>Minhas tarefas</h2>
-<p class="description">Adicione e organize suas atividades.</p>
-<form id="taskForm" class="task-form">
-<div class="input-group">
-<label for="taskInput">Nova tarefa</label>
-<input type="text" id="taskInput" placeholder="Digite uma tarefa..." maxlength="100" required>
-<button onclick="adicionarTarefa()">
-    Adicionar tarefa
-</button>
-</div>
-</form>
-<div class="filters">
-<button class="filter-btn active" data-filter="all">Todas</button>
+<p>Adicione e organize suas atividades.</p>
 
-<button class="filter-btn" data-filter="completed">Concluídas</button>
-</div>
-<div id="taskList" class="task-list"></div>
+<label>Nova tarefa</label>
+<input type="text" id="tarefa">
+<button type="button" id="adicionar">Adicionar Tarefas</button>
 
-<div id="emptyMessage" class="empty-message">
+<br><br>
 
-<div class="empty-icon"></div>
-</div>
-<div class="footer-actions">
+<button type="button" id="todas">Todas</button>
+<button type="button" id="filtrar">Concluídas</button>
 
-</div>
-
-
+<ul id="lista"></ul>
 </section>
 </main>
-<footer>
 
-</footer>
 <script src="scripit.js"></script>
 </body>
 </html>

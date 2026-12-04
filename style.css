@@ -1,69 +1,45 @@
 
 body {
+    margin: 0;
     font-family: Arial;
     background: #f4f4f4;
-    margin: 0;
 }
 
-.header, .task-section, .stat-card {
+header {
     background: white;
-    padding: 20px;
+    padding: 20px 7%;
 }
 
-.container {
-    width: 90%;
-    margin: auto;
+main {
+    padding: 15px 5%;
 }
- .stats, .task-form, .task-item {
+
+.numeros {
     display: flex;
     gap: 10px;
 }
-.stats {
-    margin-bottom: 20px;
+
+.numeros div {
+    background: white;
+    padding: 10px 20px;
+    width: 50%;
 }
 
-.stat-card {
-    flex: 1;
-}
-.task-section {
-    margin-bottom: 30px;
+.tarefas {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
 }
 
-
-input, button {
+input {
     padding: 10px;
-}
-
-.add-button, .filter-btn.active {
-    background: rgb(28, 28, 151);
-    color: white;
-}
-
-.filters {
-    margin: 20px 0;
 }
 
 button {
+    padding: 10px;
     cursor: pointer;
 }
 
-.task-item {
-    background: #f4f4f4;
-    padding: 10px;
-    margin-bottom: 10px;
-    align-items: center;
-}
-
-.task-content {
-    flex: 1;
-}
-
-.delete-button, .clear-button {
-    color: red;
-}
-
-footer {
-    text-align: center;
-    color: gray;
-    padding: 20px;
+li {
+    margin: 10px;
 }
