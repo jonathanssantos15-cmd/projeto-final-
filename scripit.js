@@ -7,51 +7,44 @@ let lista = document.getElementById("taskList");
 function mostrar() {
     lista.innerHTML = "";
 
-    for (let i = 0; i < tarefas.length; i++) {
-        let item = document.createElement("div");
-        item.className = "task-item";
+    for (let i = 0; i < tarefas.length; i++)
+   {
+ let item = document.createElement("div");
 
-        let check = document.createElement("input");
-        check.type = "checkbox";
-        check.checked = tarefas[i].concluida;
-        check.className = "task-check";
-
-        check.onclick = function() {
-            tarefas[i].concluida = check.checked;
-            salvar();
+  let nome = document.createElement("span");
+ let excluir = document.createElement("button");
+ nome.textContent = tarefas[i].nome;
+ let check = document.createElement("input");
+  check.type = "checkbox";
+    check.checked = tarefas[i].concluida;
+  check.onclick = function() {
+   tarefas[i].concluida = check.checked;
+    salvar();
         };
-
-        let nome = document.createElement("span");
-        nome.textContent = tarefas[i].nome;
-
-        let excluir = document.createElement("button");
-        excluir.textContent = "Excluir";
-        excluir.className = "delete-button";
-
+   excluir.textContent = "Excluir";
         excluir.onclick = function() {
-            tarefas.splice(i, 1);
+    tarefas.splice(i, 1);
             salvar();
         };
+
+        item.appendChild(check);
         item.appendChild(nome);
         item.appendChild(excluir);
         lista.appendChild(item);
     }
 
-    document.getElementById("emptyMessage").style.display =
-        tarefas.length == 0 ? "block" : "none";
-
     let concluidas = 0;
 
-    for (let i = 0; i < tarefas.length; i++) {
-        if (tarefas[i].concluida) {
-            concluidas++;
-        }
+for (let i = 0; i < tarefas.length; i++) {
+    if (tarefas[i].concluida == true) {
+ concluidas++;
     }
+}
 
-    document.getElementById("totalTasks").textContent = tarefas.length;
+document.getElementById("totalTasks").textContent = tarefas.length;
     document.getElementById("completedTasks").textContent = concluidas;
-    document.getElementById("pendingTasks").textContent = tarefas.length - concluidas;
-    document.getElementById("taskCounter").textContent = tarefas.length + " tarefas";
+    document.getElementById("emptyMessage").style.display =
+        tarefas.length == 0 ? "block" : "none";
 }
 
 function salvar() {
@@ -62,17 +55,15 @@ function salvar() {
 document.getElementById("taskForm").onsubmit = function(event) {
     event.preventDefault();
 
-    if (campo.value.trim() == "") {
+    if (campo.value == "") {
         alert("Digite uma tarefa!");
     } else {
-        tarefas.push({
-            nome: campo.value.trim(),
-            concluida: false
-        });
+         tarefas.push({
 
-        campo.value = "";
+ nome: campo.value,
+ concluida: false
+    });
+campo.value = "";
         salvar();
     }
 };
-
-mostrar();
